@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveMore - Daily Deals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#20352a}
+header{background:#126443;color:white;padding:25px}
+h1{margin:0;font-size:34px}
+input{width:100%;padding:14px;border:0;border-radius:10px;font-size:16px}
+main{max-width:750px;margin:auto;padding:15px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0}
+button{border:0;background:#dceee3;color:#126443;padding:12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.active{background:#126443;color:white}
+.deal{background:white;padding:18px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #00000010}
+a{display:inline-block;background:#126443;color:white;padding:12px;border-radius:8px;text-decoration:none}
+.save{float:right;font-size:18px}
+small{color:#666}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>SaveMore.</h1>
+<p>Shop smart. Save every day.</p>
+<input id="search" placeholder="Search stores or categories">
+</header>
+<main>
+<nav id="categories"></nav>
+<h2>Explore Store Deals</h2>
+<p><small>Check stores for current prices and offers.</small></p>
+<div id="deals"></div>
+</main>
+<footer>© 2026 SaveMore<br>Smart shopping starts here.</footer>
+<script>
+const stores=[
+{name:"Amazon",cat:"All Products",icon:"📦",url:"https://www.amazon.com/"},
+{name:"Walmart",cat:"Grocery",icon:"🛒",url:"https://www.walmart.com/"},
+{name:"Best Buy",cat:"Electronics",icon:"📱",url:"https://www.bestbuy.com/"},
+{name:"Target",cat:"Home",icon:"🎯",url:"https://www.target.com/"},
+{name:"Macy's",cat:"Fashion",icon:"👕",url:"https://www.macys.com/"}
+];
+let category="All";
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem("saved")||"[]")}catch(e){}
+function render(){
+document.getElementById("categories").innerHTML=["All","Electronics","Grocery","Fashion","Home","Saved"].map(c=>'<button class="'+(category===c?'active':'')+'" onclick="selectCategory(\''+c+'\')">'+c+'</button>').join("");
+let q=document.getElementById("search").value.toLowerCase();
+let results=stores.map((s,i)=>({...s,i})).filter(s=>(category==="All"||(category==="Saved"?saved.includes(s.i):s.cat===category))&&(s.name+" "+s.cat).toLowerCase().includes(q));
+document.getElementById("deals").innerHTML=results.map(s=>'<div class="deal"><button class="save" onclick="save('+s.i+')">'+(saved.includes(s.i)?"♥":"♡")+'</button><h2>'+s.icon+' '+s.name+'</h2><p>'+s.cat+'</p><a href="'+s.url+'" target="_blank" rel="noopener">Explore Deals</a></div>').join("")||"<p>No results found.</p>";
+}
+function selectCategory(c){category=c;render()}
+function save(i){
+saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];
+try{localStorage.setItem("saved",JSON.stringify(saved))}catch(e){}
+render();
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
