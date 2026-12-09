@@ -6,100 +6,142 @@
 <title>SaveMore - Smart Shopping</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#172b24}
-header{background:#064e3b;color:white;padding:25px 20px}
-.brand{font-size:36px;font-weight:900}
-.brand span{color:#a7f3d0}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#16352b}
+header{background:#064e3b;color:white;padding:24px}
+h1{font-size:38px;margin:0}
+h1 span{color:#a7f3d0}
 form{display:flex;gap:8px}
 input{width:100%;min-width:0;padding:15px;border:0;border-radius:12px;font-size:16px}
-button,a.shop{cursor:pointer;border:0;border-radius:12px;padding:12px;font-weight:bold}
-.searchbtn{background:#fbbf24}
-main{max-width:1000px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#065f46,#10b981);color:white;border-radius:22px;padding:25px}
-.hero a{display:inline-block;background:white;color:#064e3b;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold}
+button,a{cursor:pointer;font-weight:bold}
+button{border:0;padding:13px;border-radius:12px}
+.search{background:#fbbf24;color:#16352b}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#065f46,#10b981);color:white;padding:25px;border-radius:22px}
+.hero h2{font-size:30px}
+.hero a{display:inline-block;background:white;color:#064e3b;padding:14px;border-radius:12px;text-decoration:none}
+.stores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.store{background:white;padding:22px;text-align:center;border-radius:16px;text-decoration:none;font-size:19px}
 nav{display:flex;gap:8px;overflow:auto;padding:15px 0}
-nav button{white-space:nowrap;background:white;border:1px solid #ddd}
+nav button{white-space:nowrap;background:white;color:#064e3b}
 nav button.active{background:#064e3b;color:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.deal{background:white;border-radius:18px;padding:14px;box-shadow:0 3px 12px #0000000a}
-.picture{background:#edf7f1;border-radius:14px;text-align:center;padding:25px 5px;font-size:48px}
-.save{float:right;background:white;color:#064e3b;font-size:22px;padding:5px}
-.deal h3{font-size:17px}
+.deal{background:white;border-radius:18px;padding:14px}
+.picture{background:#e8f5ee;border-radius:14px;text-align:center;padding:25px 5px;font-size:48px}
+.save{float:right;background:white;color:#064e3b;font-size:22px;padding:5px 10px}
+.shop{display:block;background:#fbbf24;color:#172b22;text-align:center;padding:12px;border-radius:10px;text-decoration:none;margin-top:12px}
 small{color:#64748b}
-a.shop{display:block;background:#fbbf24;color:#222;text-decoration:none;text-align:center;margin-top:15px;font-size:14px}
-footer{text-align:center;padding:25px;font-size:13px;color:#64748b}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+footer{text-align:center;padding:30px;color:#64748b}
+.share{background:#064e3b;color:white;width:100%;margin-top:20px}
+@media(min-width:700px){.grid,.stores{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">Save<span>More.</span></div>
+<h1>Save<span>More.</span></h1>
 <p>Shop smarter. Save every day.</p>
 <form id="searchForm">
-<input id="search" placeholder="Search Amazon products..." aria-label="Search products" required>
-<button class="searchbtn">Search</button>
+<input id="search" placeholder="Search Amazon products..." required>
+<button class="search">Search</button>
 </form>
 </header>
 <main>
 <section class="hero">
-<h1>Big Finds. Smart Savings.</h1>
-<p>Discover products and explore Amazon deals.</p>
-<a id="today" target="_blank" rel="sponsored noopener">Explore Today's Deals</a>
+<h2>Big Finds. Smart Savings.</h2>
+<p>Discover products and explore offers from your favorite stores.</p>
+<a id="today">Explore Today's Deals</a>
 </section>
 <p><small>As an Amazon Associate I earn from qualifying purchases.</small></p>
+<h2>Shop by Store</h2>
+<div class="stores">
+<a class="store" id="amazonStore" style="color:#b45309">Amazon</a>
+<a class="store" href="https://www.walmart.com/" style="color:#0071ce">Walmart</a>
+<a class="store" href="https://www.target.com/" style="color:#cc0000">Target</a>
+<a class="store" href="https://www.bestbuy.com/" style="color:#0046be">Best Buy</a>
+</div>
 <nav id="categories"></nav>
 <h2 id="heading">Popular Finds</h2>
 <div class="grid" id="deals"></div>
-<p><small>Check Amazon for current prices, offers and availability.</small></p>
+<p><small>Check retailer websites for current prices, discounts and availability.</small></p>
+<button class="share" id="share">Share SaveMore</button>
 </main>
-<footer><strong>SaveMore</strong><p>Smart shopping starts here.</p><p>Copyright 2026 SaveMore</p></footer>
+<footer><strong>SaveMore.</strong><p>Smart shopping starts here.</p><p>© 2026 SaveMore</p></footer>
 <script>
 const tag="savemoredea03-20";
-function amazon(q){return "https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag="+tag;}
+const amazon=q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+"&tag="+tag;
 document.getElementById("today").href="https://www.amazon.com/gp/goldbox?tag="+tag;
+document.getElementById("amazonStore").href="https://www.amazon.com/?tag="+tag;
 const products=[
 ["Wireless Headphones","Electronics","🎧"],
 ["Smart Watches","Electronics","⌚"],
 ["Bluetooth Speakers","Electronics","🔊"],
-["Phone Accessories","Electronics","📱"],
 ["Men's Sneakers","Fashion","👟"],
-["Men's Clothing","Fashion","👕"],
-["Women's Handbags","Fashion","👜"],
-["Air Fryers","Home","🍟"],
-["Coffee Makers","Home","☕"],
-["Kitchen Essentials","Home","🍳"],
 ["Men's Perfumes","Beauty","🧴"],
-["Skin Care","Beauty","✨"],
+["Air Fryers","Home","🍳"],
 ["Gaming Accessories","Gaming","🎮"],
-["Gaming Keyboards","Gaming","⌨️"],
+["Kitchen Essentials","Home","🍽️"],
+["Phone Accessories","Electronics","📱"],
 ["Kids Toys","Kids","🧸"],
-["School Supplies","Kids","🎒"]
+["Travel Luggage","Travel","🧳"],
+["Car Accessories","Auto","🚗"]
 ];
-const categories=["All","Electronics","Fashion","Home","Beauty","Gaming","Kids","Saved"];
-let selected="All",saved=[];
-try{saved=JSON.parse(localStorage.getItem("savemoreFavorites")||"[]");if(!Array.isArray(saved))saved=[];}catch(e){}
-function toggle(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem("savemoreFavorites",JSON.stringify(saved));}catch(e){}render();}
-function choose(c){selected=c;render();}
+let favorites=[];
+try{favorites=JSON.parse(localStorage.getItem("savemoreFavorites")||"[]")}catch(e){}
+if(!Array.isArray(favorites))favorites=[];
+let current="All";
+const cats=["All","Favorites",...new Set(products.map(p=>p[1]))];
 function render(){
 const nav=document.getElementById("categories");
 nav.replaceChildren();
-categories.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=selected===c?"active":"";b.onclick=()=>choose(c);nav.append(b);});
-document.getElementById("heading").textContent=selected==="All"?"Popular Finds":selected==="Saved"?"Your Favorites":selected;
+cats.forEach(c=>{
+const b=document.createElement("button");
+b.textContent=c==="Favorites"?"♥ Favorites":c;
+b.className=current===c?"active":"";
+b.onclick=()=>{current=c;render()};
+nav.append(b);
+});
+document.getElementById("heading").textContent=current==="Favorites"?"Saved Favorites":"Popular Finds";
+const list=products.filter(p=>current==="All"||(current==="Favorites"?favorites.includes(p[0]):p[1]===current));
 const grid=document.getElementById("deals");
 grid.replaceChildren();
-products.forEach((p,i)=>{
-if(!(selected==="All"||selected===p[1]||(selected==="Saved"&&saved.includes(i))))return;
-const card=document.createElement("article");card.className="deal";
-const b=document.createElement("button");b.className="save";b.textContent=saved.includes(i)?"♥":"♡";b.setAttribute("aria-label","Toggle favorite");b.onclick=()=>toggle(i);
-const pic=document.createElement("div");pic.className="picture";pic.textContent=p[2];
-const h=document.createElement("h3");h.textContent=p[0];
-const s=document.createElement("small");s.textContent=p[1];
-const a=document.createElement("a");a.className="shop";a.href=amazon(p[0]);a.target="_blank";a.rel="sponsored noopener";a.textContent="Shop on Amazon";
-card.append(b,pic,h,s,a);grid.append(card);
+list.forEach(p=>{
+const card=document.createElement("article");
+card.className="deal";
+const b=document.createElement("button");
+b.className="save";
+b.setAttribute("aria-label","Toggle favorite");
+b.textContent=favorites.includes(p[0])?"♥":"♡";
+b.onclick=()=>{
+favorites=favorites.includes(p[0])?favorites.filter(x=>x!==p[0]):[...favorites,p[0]];
+try{localStorage.setItem("savemoreFavorites",JSON.stringify(favorites))}catch(e){}
+render();
+};
+const pic=document.createElement("div");
+pic.className="picture";
+pic.textContent=p[2];
+const title=document.createElement("h3");
+title.textContent=p[0];
+const category=document.createElement("small");
+category.textContent=p[1];
+const a=document.createElement("a");
+a.className="shop";
+a.href=amazon(p[0]);
+a.textContent="Shop on Amazon";
+card.append(b,pic,title,category,a);
+grid.append(card);
 });
-if(!grid.children.length)grid.textContent="No favorites saved yet.";
+if(!list.length)grid.textContent="No saved favorites yet.";
 }
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("search").value.trim();if(q)window.location.href=amazon(q);});
+document.getElementById("searchForm").onsubmit=e=>{
+e.preventDefault();
+location.href=amazon(document.getElementById("search").value);
+};
+document.getElementById("share").onclick=async()=>{
+const url="https://kabirgujjar.github.io/savemore/";
+try{
+if(navigator.share){await navigator.share({title:"SaveMore",url})}
+else{await navigator.clipboard.writeText(url);alert("Link copied!")}
+}catch(e){if(e.name!=="AbortError")prompt("Copy this link:",url)}
+};
 render();
 </script>
 </body>
